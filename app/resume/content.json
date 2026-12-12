@@ -1,14 +1,12 @@
 {
-  "summary": "Senior Software Engineer and technical leader with 5+ years of software engineering experience spanning application architecture, full-stack development, enterprise integration, and data engineering. Independently designed and implemented PBK's initial centralized enterprise data foundation in Microsoft Fabric. Previously owned frontend architecture for two customer-facing life insurance applications at State Farm and supported a six-engineer team through design and delivery.",
+  "summary": "Senior Software Engineer and technical leader with 5+ years of software engineering experience across applications, enterprise integration, and data systems. Independently designed and implemented PBK's initial centralized data foundation in Microsoft Fabric. Previously owned frontend architecture for two customer-facing life insurance applications at State Farm and supported a six-engineer team through design and delivery.",
   "pbk": [
-    "Independently designed and implemented the initial centralized enterprise data foundation, addressing a longstanding need to consolidate disparate business data. Built Microsoft Fabric ingestion pipelines integrating enterprise systems through APIs and ODBC connections.",
-    "Designed and implemented a Bronze/Silver/Gold medallion architecture separating raw ingestion, cleansing and transformation, and curated business data to support reuse and maintainability.",
-    "Implemented schema and required-field validation, null handling, normalization, deduplication, record-count checks, and reconciliation. Supported full and incremental ingestion with upsert/merge operations and idempotent execution.",
-    "Implemented dependency-based orchestration, retries, timeout and partial failure handling, and manual and independent reprocessing. Preserved historical raw data and supported reprocessing from Bronze.",
-    "Implemented pipeline monitoring, execution logging, operational reporting, and automated success and failure email notifications to provide visibility into pipeline health.",
-    "Design across applications, services, APIs, storage, and data platforms. Partner with business stakeholders, IT, and development teams to define boundaries, data flows, and dependencies.",
-    "Develop an AI-assisted document review workflow to identify missing project data and produce completeness ratings that help prioritize follow-up. Work is ongoing.",
-    "Review applications, guide technical handoffs, and establish shared practices for code quality, documentation, maintainability, and ongoing ownership."
+    "Independently designed and implemented the initial centralized enterprise data foundation in Microsoft Fabric, integrating disparate business data through API and ODBC ingestion.",
+    "Designed a Bronze/Silver/Gold medallion architecture with raw history in Bronze, cleansing in Silver, and curated data and history in Gold, making data available to application consumers.",
+    "Implemented schema and required-field validation, normalization, deduplication, record-count checks, and reconciliation, with full and incremental ingestion and idempotent upsert/merge processing.",
+    "Implemented dependency-based orchestration, retries, partial failure handling, and reprocessing from Bronze. Added pipeline monitoring, execution logging, operational reporting, and success/failure notifications.",
+    "Work with business stakeholders, IT, and development teams to define boundaries and data flows across applications, APIs, storage, and data platforms; review applications and guide technical handoffs.",
+    "Develop an AI-assisted document review workflow to identify missing project data and produce completeness ratings that help prioritize follow-up. Work is ongoing."
   ],
   "stateFarm": [
     {
@@ -38,7 +36,7 @@
       ]
     }
   ],
-  "planner": "Designed and built an authenticated household cash-flow application with workspace isolation, database-backed sessions, CSRF protection, Flyway migrations, and explicit version-checked saves. Verified with Vitest, Playwright, PostgreSQL integration tests, JaCoCo, and accessibility checks. Local-first; not production hosted.",
+  "planner": "Designed and built an authenticated household cash-flow application with workspace isolation, database-backed sessions, CSRF protection, Flyway migrations, and version-checked saves. Verification includes Vitest, Playwright, PostgreSQL integration tests, JaCoCo, and accessibility checks. Local-first; not production hosted.",
   "dsa": "Designed and built a framework-free learning application with 55 lessons across 20 topics. Deterministic traces synchronize visualization, source highlighting, narration, and accessible playback. Includes algorithm comparisons, device-local progress, and Node.js, Playwright, and axe-core verification.",
   "skills": [
     {

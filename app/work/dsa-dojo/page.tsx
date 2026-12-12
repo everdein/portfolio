@@ -82,10 +82,7 @@ export default function DsaDojoCaseStudy() {
             <p className="role">Engineering case study</p>
             <h1 id="case-study-title">DSA Dojo</h1>
             <p className="case-study-deck">
-              How do you make algorithm execution explorable while keeping the
-              visualization faithful to the code? I built a shared execution
-              model that connects each visible decision to inspectable
-              JavaScript.
+              What should happen when a learner steps backward through an algorithm? I kept snapshots of each step so the code, diagram, and explanation rewind together. The tradeoff is memory.
             </p>
             <div className="case-study-actions">
               <ExternalLink className="live-link" href={liveUrl}>

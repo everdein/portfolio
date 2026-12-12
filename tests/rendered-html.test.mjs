@@ -58,7 +58,8 @@ test("exports the resume with professional content and a downloadable PDF", asyn
   assert.match(html, /<title>Resume \| Matthew Clark<\/title>/);
   for (const heading of ["Professional summary", "Professional experience", "Selected independent projects", "Technical skills", "Education"]) assert.ok(html.includes(heading));
   assert.match(html, /September 2026–Present/);
-  assert.match(html, /Microsoft Fabric ingestion pipelines/);
+  assert.match(html, /Microsoft Fabric, integrating disparate business data through API and ODBC ingestion/);
+  assert.match(html, /curated data and history in Gold/);
   assert.match(html, /Independently designed and implemented/);
   assert.match(html, /schema and required-field validation/);
   assert.match(html, /Bronze\/Silver\/Gold medallion architecture/);
@@ -85,7 +86,7 @@ test("exports the portfolio content and metadata", async () => {
 
   assert.match(html, /<title>Matthew Clark \| Senior Software Engineer<\/title>/i);
   assert.match(html, /<h1[^>]*>Matthew Clark<\/h1>/i);
-  assert.match(html, /From application behavior to the systems behind it/);
+  assert.match(html, /I design for the second run/);
   assert.match(html, /I independently designed and implemented/);
   assert.match(html, /id="professional"/);
   assert.match(html, /id="projects"/);
@@ -127,9 +128,13 @@ test("exports the portfolio content and metadata", async () => {
   assert.match(html, /https:\/\/everdein\.github\.io\/portfolio\/og-20261024-syntax-accent\.png/);
   assert.match(html, /Matthew Clark wearing a light blue shirt against a softly blurred neutral background/);
   assert.match(html, /Working principle/);
+  const evidence = html.match(/<nav class="engineering-evidence"[^>]*>(.*?)<\/nav>/s)?.[1];
+  for (const slug of ["enterprise-data", "pay-period-planner", "dsa-dojo"]) {
+    assert.ok(evidence?.includes(`href="${basePath}/work/${slug}/"`));
+  }
   assert.match(
     html,
-    /Make the product decision clear, keep system boundaries explicit,[\s\S]{0,40}leave evidence that the result works/,
+    /what can we safely repeat/,
   );
   assert.doesNotMatch(html, /Working principle \/ 01/);
   assert.match(html, /Independent projects/);
@@ -147,7 +152,7 @@ test("exports the portfolio content and metadata", async () => {
   ]) {
     assert.ok(html.includes(`<dt>${value}</dt><dd><strong>${label}</strong>`));
   }
-  assert.match(html, /3,327 passing, 0 failing, with 97\.08% coverage/);
+  assert.match(html, /97\.08% coverage in the primary application/);
   assert.match(html, /other engineers independently extended and operated/);
   assert.match(html, /enterprise integration/);
   assert.match(html, /September 2026–Present/);

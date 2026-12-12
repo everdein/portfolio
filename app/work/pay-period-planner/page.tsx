@@ -86,9 +86,7 @@ export default function PayPeriodPlannerCaseStudy() {
             <p className="role">Engineering case study</p>
             <h1 id="case-study-title">Pay Period Planner</h1>
             <p className="case-study-deck">
-              A useful household planning tool evolved into an authenticated
-              workspace with reliable saves, explicit data ownership, and one
-              verified persistence path.
+              Two tabs can open the same household plan. When one saves first, the other must protect both the newer plan and the work still in the editor. Here is how I handled that conflict.
             </p>
             <div className="case-study-actions">
               <ExternalLink className="primary-link" href={repositoryUrl}>

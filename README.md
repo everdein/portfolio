@@ -4,12 +4,7 @@ Public engineering portfolio for Matthew Clark. The site presents selected
 work, measurable professional impact, architectural reasoning, and engineering
 evidence without coupling the portfolio itself to any one product.
 
-Pay Period Planner is the independently built flagship case study, and DSA Dojo
-adds a live, framework-free algorithm learning product. A compact
-professional-impact ledger, public resume, and career narrative connect that
-project evidence to professional scope without turning the homepage into a
-second resume or mixing private employer evidence with portfolio-project
-evidence. The professional narrative emphasizes system design, application
+Three case studies cover recovery in Microsoft Fabric at PBK, conflicting edits in Pay Period Planner, and reversible playback in DSA Dojo. The professional narrative emphasizes system design, application
 architecture, full-stack development, enterprise integrations, data engineering, and technical
 leadership. PBK is the current role; the two State Farm roles remain distinct,
 with production metrics attributed to that tenure. Applied generative AI work
