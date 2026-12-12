@@ -5,7 +5,7 @@ test("shared navigation identifies pages and supports the mobile keyboard menu",
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of [
-    "./",
+    "./work/enterprise-data/",
     "./resume/",
     "./work/dsa-dojo/",
     "./work/pay-period-planner/",
@@ -31,22 +31,20 @@ test("shared navigation identifies pages and supports the mobile keyboard menu",
       ).toHaveAttribute("aria-current", "page");
     if (route.includes("work"))
       await expect(
-        nav.getByRole("link", { name: "Projects", exact: true }),
+        nav.getByRole("link", { name: route.includes("enterprise-data") ? "Experience" : "Projects", exact: true }),
       ).toHaveAttribute("aria-current", "page");
-    await nav.getByRole("link", { name: "About", exact: true }).click();
-    await expect(page).toHaveURL(/#about$/);
-    await expect(nav).toBeHidden();
-    await expect
-      .poll(() =>
-        page.locator("#about").evaluate((e) => e.getBoundingClientRect().top),
-      )
-      .toBeGreaterThan(60);
-    await menu.click();
-    await nav.getByRole("link", { name: "Projects", exact: true }).click();
-    await menu.click();
-    await expect(
-      nav.getByRole("link", { name: "Projects", exact: true }),
-    ).toHaveAttribute("aria-current", "location");
+    await nav.getByRole("link", { name: "Contact", exact: true }).click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.locator("#contact h2")).toBeInViewport();
+    await expect(menu).toBeHidden();
+    await expect(nav).toBeVisible();
+    for (const [name, hash] of [["Experience", "professional"], ["Projects", "projects"], ["Contact", "contact"]]) {
+      const link = nav.getByRole("link", { name, exact: true });
+      await link.click();
+      await expect(page).toHaveURL(new RegExp("#" + hash + "$"));
+      await expect(page.locator("#" + hash + " h2")).toBeInViewport();
+      await expect(link).toHaveAttribute("aria-current", "location");
+    }
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("./");

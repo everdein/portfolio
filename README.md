@@ -20,7 +20,7 @@ The `/resume/` route presents the approved resume in light and dark themes.
 Light, Dark, and Regular PDF versions each have equal Download
 and View controls. `app/resume/content.json` holds the approved professional text.
 The three PDF exports come from their corresponding native Google Docs with
-Calibri, a text header, native links, and a two-page layout. The November 18, 2026
+Calibri, a text header, native links, and a two-page layout. The December 11, 2026
 approved resumes omit PBK source-system names and keep AI document review
 explicitly ongoing. Light and Regular currently share white paper and blue
 accents; Dark retains its charcoal background and syntax colors. The web page omits the
@@ -31,7 +31,7 @@ phone number and uses email and professional profile links.
 The site uses the Dual Canvas visual system:
 
 - shared sticky top navigation across the homepage, resume, and case studies
-- a compact keyboard-accessible mobile menu and visible active links
+- direct mobile homepage links and a keyboard-accessible menu on detail pages
 - case-study breadcrumbs and Product / Decisions / System / Evidence links
 - neutral surfaces and VS Code blue controls in the light theme
 - VS Code Dark Modern charcoal surfaces, blue actions, and syntax accents in the dark theme

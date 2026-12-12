@@ -86,106 +86,63 @@ test("exports the portfolio content and metadata", async () => {
 
   assert.match(html, /<title>Matthew Clark \| Senior Software Engineer<\/title>/i);
   assert.match(html, /<h1[^>]*>Matthew Clark<\/h1>/i);
-  assert.match(html, /I design for the second run/);
-  assert.match(html, /I independently designed and implemented/);
-  assert.match(html, /id="professional"/);
-  assert.match(html, /id="projects"/);
-  assert.match(html, /id="approach"/);
-  assert.match(html, /id="about"/);
-  assert.match(html, /id="contact"/);
-  assert.match(html, /href="#professional"/);
-  assert.match(html, /href="#projects"/);
-  assert.ok(
-    html.indexOf('id="professional"') < html.indexOf('id="projects"'),
-    "professional impact should appear before selected projects",
-  );
-  assert.match(html, /Pay Period Planner/);
-  assert.match(html, /Unit \+ integration[\s\S]{0,80}product behavior coverage/);
-  assert.match(html, /Live browser[\s\S]{0,80}cross-layer workflow coverage/);
-  assert.match(html, /PostgreSQL[\s\S]{0,80}relational runtime coverage/);
-  assert.match(html, /https:\/\/github\.com\/everdein\/pay-period-planner/);
-  assert.match(html, /DSA Dojo/);
-  assert.match(html, /55 interactive[\s\S]{0,80}20 topics/);
-  assert.match(html, /active-recall challenges/);
-  assert.match(html, /side-by-side algorithm comparisons/);
-  assert.match(html, /Nine reusable renderer families/);
-  assert.match(html, /https:\/\/everdein\.github\.io\/dsa-dojo\//);
-  assert.match(html, /https:\/\/github\.com\/everdein\/dsa-dojo/);
-  assert.match(
-    html,
-    /github\.com\/everdein\/dsa-dojo\/blob\/main\/docs\/studio-architecture\.md/,
-  );
-  assert.match(html, /https:\/\/linkedin\.com\/in\/everdein/);
-  assert.match(html, /href="mailto:everdein@gmail\.com"[^>]*>Email<\/a>/);
-  assert.match(html, /https:\/\/www\.goodreads\.com\/everdein/);
-  assert.match(html, /<footer[\s\S]*https:\/\/www\.goodreads\.com\/everdein/);
-  assert.match(
-    html,
-    new RegExp(
-      `href="${basePath}/resume/"`,
-    ),
-  );
-  assert.match(html, /https:\/\/everdein\.github\.io\/portfolio\/og-20261024-syntax-accent\.png/);
-  assert.match(html, /Matthew Clark wearing a light blue shirt against a softly blurred neutral background/);
-  assert.match(html, /Working principle/);
-  const evidence = html.match(/<nav class="engineering-evidence"[^>]*>(.*?)<\/nav>/s)?.[1];
-  for (const slug of ["enterprise-data", "pay-period-planner", "dsa-dojo"]) {
-    assert.ok(evidence?.includes(`href="${basePath}/work/${slug}/"`));
+  assert.match(html, /I design the parts of a system that several applications need/);
+  for (const id of ["professional", "projects", "contact"]) {
+    assert.ok(html.includes(`id="${id}"`));
+    assert.ok(html.includes(`href="#${id}"`));
   }
-  assert.match(
-    html,
-    /what can we safely repeat/,
-  );
-  assert.doesNotMatch(html, /Working principle \/ 01/);
-  assert.match(html, /Independent projects/);
-  assert.match(
-    html,
-    /Independently built products with system boundaries, trade-offs,[\s\S]{0,80}implementation evidence available for inspection/,
-  );
-  assert.match(html, /02 \/ Projects/);
-  assert.match(html, /Evidence from production systems/);
-  for (const [value, label] of [
-    ["2", "Customer-facing applications"],
-    ["3,335", "Automated test cases"],
-    ["6", "Enforceable quality gates"],
-    ["600+ MB", "Removed from production images"],
-  ]) {
-    assert.ok(html.includes(`<dt>${value}</dt><dd><strong>${label}</strong>`));
+  for (const id of ["approach", "about"]) {
+    assert.ok(html.includes(`id="${id}"`), "legacy fragment " + id);
   }
-  assert.match(html, /97\.08% coverage in the primary application/);
-  assert.match(html, /other engineers independently extended and operated/);
-  assert.match(html, /enterprise integration/);
-  assert.match(html, /September 2026–Present/);
-  assert.match(html, /September 2023–September 2026/);
-  assert.match(html, /June 2021–September 2023/);
-  assert.match(html, /Bronze\/Silver\/Gold medallion architecture/);
-  assert.match(html, /This work is ongoing/);
+  const pbk = html.indexOf('id="pbk-experience"');
+  const stateFarm = html.indexOf('id="state-farm-experience"');
+  const projects = html.indexOf('id="projects"');
+  assert.ok(pbk > 0 && pbk < stateFarm && stateFarm < projects);
+  const current = html.slice(pbk, stateFarm);
+  const previous = html.slice(stateFarm, projects);
+  assert.match(current, /PBK/);
+  assert.match(current, /initial architecture independently/);
+  assert.match(current, /APIs and ODBC/);
+  assert.match(current, /original inputs in Bronze/);
+  assert.match(current, /Sep(?:tember)? 2026\s*–\s*Present/);
+  assert.doesNotMatch(current, /600 MB|six-engineer/);
+  assert.match(previous, /State Farm/);
+  assert.match(previous, /Sep(?:tember)? 2023\s*–\s*Sep(?:tember)? 2026/);
+  assert.match(previous, /Jun(?:e)? 2021\s*–\s*Sep(?:tember)? 2023/);
+  assert.match(previous, /six-engineer team/);
+  assert.match(previous, /roughly 40 shared modules/);
+  assert.match(previous, /more than 600 MB/);
   assert.doesNotMatch(html, /Deltek|Salesforce|Burbio|Concur|Workday|Autodesk|1,200\+/);
-  assert.doesNotMatch(html, /State Farm \/ 2023-present/);
-  assert.match(html, /Decisions behind the work/);
-  assert.match(html, /Leave work others can own/);
-  assert.match(html, /Let&#x27;s talk about complex systems<\/h2>/);
+  assert.match(html, /Independent projects/);
+  assert.match(html, /Pay Period Planner/);
+  assert.match(html, /keeps your draft visible/);
+  assert.match(html, /DSA Dojo/);
+  assert.match(html, /55 lessons across 20 topics/);
+  assert.ok(html.includes('href="https://everdein.github.io/dsa-dojo/studio/#lesson=arrays%2Ffind-largest"'));
+  for (const slug of ["pay-period-planner", "dsa-dojo"]) {
+    assert.ok(html.includes(`href="https://github.com/everdein/${slug}"`));
+  }
+  for (const path of ["work/enterprise-data/", "work/enterprise-data/#operations", "work/pay-period-planner/", "work/dsa-dojo/", "resume/"]) {
+    assert.ok(html.includes(`href="${basePath}/${path}"`), path);
+  }
+  assert.match(html, /Compare notes/);
+  assert.match(html, /https:\/\/(?:www\.)?linkedin\.com\/in\/everdein/);
+  assert.match(html, /href="mailto:everdein@gmail\.com"[^>]*>Email Matthew<\/a>/);
+  assert.match(html, /<footer[\s\S]*https:\/\/www\.goodreads\.com\/everdein/);
+  assert.match(html, /https:\/\/everdein\.github\.io\/portfolio\/og-20261024-syntax-accent\.png/);
   assert.match(html, /Switch to light theme/);
   assert.match(html, /aria-pressed="true"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Codex is building/i);
-
-  assert.match(html, new RegExp(`${basePath}/images/pay-period-planner-overview\\.png`));
-  assert.match(html, new RegExp(`${basePath}/images/dsa-dojo-overview\\.jpg`));
-  assert.match(html, new RegExp(`${basePath}/work/pay-period-planner/`));
-  assert.match(
-    html,
-    new RegExp(
-      `href="#professional"[^>]*>Explore experience</a>`,
-    ),
-  );
-  assert.match(html, new RegExp(`${basePath}/resume/`));
+  for (const file of ["pay-period-planner-overview.png", "dsa-dojo-lesson.png", "matthew-clark-headshot.jpg"]) {
+    assert.ok(html.includes(`${basePath}/images/${file}`));
+  }
   assert.match(html, new RegExp(`${basePath}/icon\\.svg\\?`));
   await access(new URL(".nojekyll", outputRoot));
   await access(new URL("icon.svg", outputRoot));
   await access(new URL("og-20261024-syntax-accent.png", outputRoot));
   await access(new URL("matthew-clark-resume.pdf", outputRoot));
   await access(new URL("images/matthew-clark-headshot.jpg", outputRoot));
-  await access(new URL("images/dsa-dojo-overview.jpg", outputRoot));
+  await access(new URL("images/dsa-dojo-lesson.png", outputRoot));
 });
 
 test("exports the Pay Period Planner case study and approved evidence", async () => {
@@ -256,7 +213,7 @@ test("keeps the static site focused and free of server runtime", async () => {
   ]);
 
   assert.match(page, /pay-period-planner-overview\.png/);
-  assert.match(page, /dsa-dojo-overview\.jpg/);
+  assert.match(page, /dsa-dojo-lesson\.png/);
   assert.match(layout, /matthew-clark-portfolio-theme/);
   assert.match(css, /html\[data-theme="dark"\]/);
   assert.match(css, /--rail-accent/);
@@ -269,7 +226,7 @@ test("keeps the static site focused and free of server runtime", async () => {
   await assert.rejects(access(new URL("worker", root)));
   await assert.rejects(access(new URL(".openai", root)));
   await access(new URL("public/images/pay-period-planner-overview.png", root));
-  await access(new URL("public/images/dsa-dojo-overview.jpg", root));
+  await access(new URL("public/images/dsa-dojo-lesson.png", root));
   await access(new URL("public/images/matthew-clark-headshot.jpg", root));
   await access(new URL("public/.nojekyll", root));
 });

@@ -9,7 +9,7 @@ const policy = {
   siteUrl: "https://example.com/portfolio",
   currentTitle: "Senior Software Engineer", currentEmployer: "PBK", historicalImpactEmployer: "State Farm",
   resumeFormats: { light: "resume.pdf", dark: "resume-dark.pdf", regular: "resume-regular.pdf" },
-  projects: [{ name: "Example", slug: "example", source: "https://example.com/source", live: "https://example.com/live/", evidenceImage: "images/product.png" }],
+  projects: [{ name: "Example", caseLabel: "Read case study", sourceLabel: "View source", demoLabel: "Open Example", demo: "https://example.com/live/lesson", slug: "example", source: "https://example.com/source", live: "https://example.com/live/", evidenceImage: "images/product.png" }],
 };
 const basePath = "/portfolio";
 const external = (label, href) => `<a href="${href}" target="_blank">${label}<span class="sr-only"> (opens in a new tab)</span></a>`;
@@ -23,7 +23,7 @@ async function fixture(t) {
     return rm(target, { recursive: true, force: true });
   });
   const pages = {
-    "index.html": '<p class="role">Senior Software Engineer</p><section id="professional">PBK; previous outcomes at State Farm.</section><div aria-label="Example links"><a href="/portfolio/work/example/">Read case study</a>' + external("View source", policy.projects[0].source) + external("Open Example", policy.projects[0].live) + '</div><img src="/portfolio/images/product.png?v=1">',
+    "index.html": '<p class="role">Senior Software Engineer</p><section id="professional"><article id="pbk-experience"><h3 id="pbk-heading">PBK</h3></article><article id="state-farm-experience"><h3 id="state-farm-heading">State Farm</h3>600 MB</article></section><div aria-label="Example links"><a href="/portfolio/work/example/">Read case study</a>' + external("View source", policy.projects[0].source) + external("Open Example", policy.projects[0].demo) + '</div><img src="/portfolio/images/product.png?v=1">',
     "resume/index.html": '<p class="role">Senior Software Engineer</p>' + Object.entries(policy.resumeFormats).map(([format, file]) => `<a href="/portfolio/${file}" download aria-label="Download ${format} PDF">${format}</a><a href="/portfolio/${file}" target="_blank" aria-label="View ${format} PDF (opens in a new tab)">${format}</a>`).join(""),
     "work/example/index.html": '<div class="case-study-actions">' + external("View source", policy.projects[0].source) + external("Open Example", policy.projects[0].live) + "</div>",
   };
@@ -92,6 +92,12 @@ test("current role and historical employer attribution cannot silently disappear
 
 test("historical employer elsewhere cannot excuse attributing its outcomes to PBK", async (t) => {
   const options = await fixture(t);
-  options.pages["index.html"] = options.pages["index.html"].replace("PBK; previous outcomes at State Farm.", "At PBK, previously worked at State Farm. The outcomes below come from my PBK tenure.");
+  options.pages["index.html"] = options.pages["index.html"].replace("600 MB", "").replace("PBK</h3>", "PBK</h3>600 MB");
   assert.match((await checkPresence(options)).findings.join("\n"), /historical employer attribution/);
+});
+
+test("the homepage demo must deep link to the selected lesson", async (t) => {
+  const options = await fixture(t);
+  options.pages["index.html"] = options.pages["index.html"].replace(policy.projects[0].demo, policy.projects[0].live);
+  assert.match((await checkPresence(options)).findings.join("\n"), /Open Example has wrong/);
 });

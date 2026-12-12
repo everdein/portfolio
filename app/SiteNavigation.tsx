@@ -8,7 +8,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const links = [
   ["professional", "Experience"],
   ["projects", "Projects"],
-  ["about", "About"],
+  ["contact", "Contact"],
   ["resume", "Resume"],
 ];
 
@@ -24,15 +24,25 @@ export function SiteNavigation({
   useEffect(() => {
     if (page !== "home") return;
     const update = () => {
-      const visible = ["professional", "projects", "about"].filter((id) => {
-        const element = document.getElementById(id);
-        return element && element.getBoundingClientRect().top <= 180;
-      });
-      setSection(visible.at(-1) ?? "");
+      const visible = links
+        .map(([id]) => id)
+        .filter((id) => {
+          const element = document.getElementById(id);
+          return element && element.getBoundingClientRect().top <= 180;
+        });
+      const atEnd =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
+      setSection(atEnd ? "contact" : (visible.at(-1) ?? ""));
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [page]);
   return (
     <div
