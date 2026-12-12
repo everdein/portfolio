@@ -40,7 +40,7 @@ const sections = [
     paragraphs: [
       "Microsoft Fabric was already in use when I joined PBK. We considered MuleSoft, Informatica, and Databricks as alternatives. The data volume was manageable in Fabric, and building the foundation there did not require extensive rework. That supported continuing with the existing platform.",
       "I separated source connectivity from shared transformations and business-oriented data using a Bronze/Silver/Gold medallion architecture. API and ODBC integrations bring data into Fabric through full and incremental ingestion. The source interfaces remain distinct even though their data enters a common foundation.",
-      "Bronze preserves historical raw data and supports reprocessing from that retained source representation. Silver handles cleansing, normalization, and standardization. Gold holds curated business data for consumption. Preserving raw history provides a basis for rebuilding transformations without treating the current source response as the only available input.",
+      "Bronze preserves historical raw data and supports reprocessing from that retained source representation. Silver handles cleansing, normalization, and standardization. Gold keeps curated data and its history available to applications. Preserving raw history provides a basis for rebuilding transformations without treating the current source response as the only available input.",
       "Shared transformations place source-specific interpretation behind a reusable boundary. Consumers can work with curated data instead of repeating the same cleansing rules. The corresponding responsibility is to maintain those shared rules carefully: a change can affect more than one downstream use.",
     ],
   },

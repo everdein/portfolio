@@ -61,8 +61,7 @@ export default function Resume() {
             <p className="role">Senior Software Engineer</p>
             <h1 id="resume-title">Matthew Clark</h1>
             <p className="resume-specialty">
-              Senior Software Engineer | Application Architecture &amp; System
-              Design | Technical Leadership
+              Senior Software Engineer | Application &amp; Data Architecture | Technical Leadership
             </p>
             <ul
               className="resume-contact"

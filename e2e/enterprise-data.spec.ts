@@ -14,6 +14,8 @@ test("enterprise architecture is discoverable from experience and its diagram en
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ["light", "dark"]) {
       await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+      // Bring the lazy-loaded diagram into view before checking its intrinsic size.
+      await viewport.scrollIntoViewIfNeeded();
       await expect(viewport.getByRole("img")).toBeVisible();
       await expect.poll(() => viewport.getByRole("img").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

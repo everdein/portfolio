@@ -22,21 +22,18 @@ export default function Home() {
               <p className="role">Senior Software Engineer</p>
               <h1 id="page-title">Matthew Clark</h1>
               <p className="hero-line">
-                From application behavior to the systems behind it.
+                I design for the second run.
               </p>
               <p className="hero-detail">
                 I independently designed and implemented PBK&apos;s initial
                 centralized enterprise data foundation in Microsoft Fabric.
                 Previously, I owned frontend architecture for two customer-facing
-                applications at State Farm. My work connects application behavior,
-                data correctness, and recovery when systems fail.
+                applications at State Farm.
               </p>
               <div className="hero-actions">
-                <a className="primary-link" href="#professional">
-                  Explore experience
-                </a>
+                <a className="primary-link" href={`${basePath}/work/enterprise-data/`}>Enterprise data architecture case study</a>
+                <a href="#professional">Explore experience</a>
                 <a href={resumeHref}>View resume</a>
-                <a href={`${basePath}/work/enterprise-data/`}>Enterprise data architecture case study</a>
               </div>
             </div>
             <div className="hero-portrait">
@@ -52,28 +49,27 @@ export default function Home() {
           <div className="intro-note">
             <span className="note-label">Working principle</span>
             <p>
-              Make the product decision clear, keep system boundaries explicit,
-              and leave evidence that the result works.
+              If a pipeline stops halfway or two people edit the same plan, what can we safely repeat? I start by deciding which state we need to keep.
             </p>
           </div>
           <nav className="engineering-evidence" aria-label="Explore engineering evidence">
             <a href={`${basePath}/work/enterprise-data/`}>
-              <span className="note-label">Professional systems work</span>
-              <strong>Establish a shared data foundation</strong>
-              <span>Independent architecture and implementation, from source ingestion to validation and recovery.</span>
-              <b>Explore the architecture <span aria-hidden="true">↗</span></b>
+              <span className="note-label">PBK / Microsoft Fabric</span>
+              <strong>What can we safely rerun?</strong>
+              <span>Retain raw inputs so a failed transformation can run again without fetching changed source data.</span>
+              <b>Explore recovery <span aria-hidden="true">&#8599;</span></b>
             </a>
-            <a href="#state-farm-experience">
-              <span className="note-label">Production applications</span>
-              <strong>Leave systems others can extend</strong>
-              <span>Application architecture, shared patterns, and production evidence from State Farm.</span>
-              <b>See the experience <span aria-hidden="true">↓</span></b>
+            <a href={`${basePath}/work/pay-period-planner/`}>
+              <span className="note-label">Pay Period Planner</span>
+              <strong>Which save should win?</strong>
+              <span>Reject a stale save while keeping the unsaved draft available for review.</span>
+              <b>Explore conflicting edits <span aria-hidden="true">&#8599;</span></b>
             </a>
-            <a href="#projects">
-              <span className="note-label">Independent engineering</span>
-              <strong>Inspect the implementation</strong>
-              <span>Independent products with source code, architecture decisions, and verification.</span>
-              <b>Explore the projects <span aria-hidden="true">↓</span></b>
+            <a href={`${basePath}/work/dsa-dojo/`}>
+              <span className="note-label">DSA Dojo</span>
+              <strong>Can you rewind a decision?</strong>
+              <span>Use one execution trace to keep code, narration, and visuals in sync as learners step backward.</span>
+              <b>Explore playback <span aria-hidden="true">&#8599;</span></b>
             </a>
           </nav>
         </section>
@@ -105,22 +101,14 @@ export default function Home() {
               <p>Senior Software Engineer <span>September 2026–Present</span></p>
             </header>
             <p className="experience-summary">
-              I independently designed and implemented the initial Microsoft Fabric
-              data foundation, addressing a longstanding need to bring disparate
-              enterprise systems together. It established the organization&apos;s
-              first centralized enterprise data foundation of this kind. I work with
-              stakeholders and the wider engineering team on interfaces and downstream needs.
+              I brought data from separate business systems into a shared Microsoft Fabric workspace. I designed and built the initial architecture independently and work with stakeholders and engineers to define how applications can use the data.
             </p>
             <div className="enterprise-feature" aria-labelledby="enterprise-feature-heading">
               <div>
                 <span className="project-number">Professional case study</span>
                 <h4 id="enterprise-feature-heading">A shared foundation for enterprise data</h4>
                 <p>
-                  Microsoft Fabric ingestion pipelines and a Bronze/Silver/Gold medallion architecture
-                  separate source connectivity, shared transformations, and curated
-                  data. Schema validation, reconciliation, and idempotent processing
-                  address correctness; preserved raw data and independent reprocessing
-                  support recovery. The case study explains these boundaries and their costs.
+                  The Bronze/Silver/Gold medallion architecture keeps raw history in Bronze, cleans records in Silver, and makes curated data and its history available in Gold. Retaining the original inputs lets me rerun transformations and reconcile the results even if the source has changed.
                 </p>
               </div>
               <div className="project-links">
@@ -172,14 +160,14 @@ export default function Home() {
               <dt>2</dt>
               <dd>
                 <strong>Customer-facing applications</strong>
-                <span>Architected and built from the ground up</span>
+                <span>Owned frontend architecture for both applications</span>
               </dd>
             </div>
             <div>
               <dt>3,335</dt>
               <dd>
                 <strong>Automated test cases</strong>
-                <span>3,327 passing, 0 failing, with 97.08% coverage</span>
+                <span>97.08% coverage in the primary application</span>
               </dd>
             </div>
             <div>
