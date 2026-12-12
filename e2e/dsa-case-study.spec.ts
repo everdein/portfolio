@@ -6,7 +6,7 @@ test("Dojo case study connects from the homepage and contains both themes at mob
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await page
-    .getByRole("link", { name: "Read DSA Dojo case study", exact: true })
+    .getByRole("link", { name: "Read about playback", exact: true })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("DSA Dojo");
   for (const width of [320, 390, 1024, 1440]) {

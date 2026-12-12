@@ -133,17 +133,19 @@ export async function checkPresence({ outputRoot = defaultRoot, basePath = proce
     const roles = [...html.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)].filter(([, attrs]) => attributes(attrs).class?.split(/\s+/).includes("role"));
     if (text(roles[0]?.[2] ?? "") !== policy.currentTitle) findings.push(`${page}: approved current role is missing`);
   }
-  const impact = text(region(home, "section", "id", "professional"));
-  const historicalEmployer = policy.historicalImpactEmployer.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // Validate the sentence attaching outcomes to the employer, not a separate
-  // career-history mention elsewhere in the section.
-  const attribution = new RegExp(`\\b(?:outcomes|results)\\b[^.!?;]*\\b(?:from|during|at)\\s+(?:my\\s+)?${historicalEmployer}\\b`, "i");
-  if (!impact.includes(policy.currentEmployer) || !attribution.test(impact)) findings.push("index.html: professional impact must distinguish current and historical employer attribution");
+  // Check each employer's heading and keep the packaging result in its own role.
+  const experience = region(home, "section", "id", "professional");
+  const current = region(experience, "article", "id", "pbk-experience");
+  const previous = region(experience, "article", "id", "state-farm-experience");
+  if (text(region(current, "h3", "id", "pbk-heading")) !== policy.currentEmployer ||
+      text(region(previous, "h3", "id", "state-farm-heading")) !== policy.historicalImpactEmployer ||
+      !text(previous).includes("600 MB") || text(current).includes("600 MB"))
+    findings.push("index.html: professional impact must distinguish current and historical employer attribution");
   for (const project of policy.projects) {
     const card = region(home, "div", "aria-label", `${project.name} links`);
     const links = anchors(card);
-    const expected = [["Read case study", route(`work/${project.slug}/`)], ["View source", project.source]];
-    if (project.live) expected.push([`Open ${project.name}`, project.live]);
+    const expected = [[project.caseLabel, route(`work/${project.slug}/`)], [project.sourceLabel, project.source]];
+    if (project.live) expected.push([project.demoLabel, project.demo]);
     for (const [label, destination] of expected) {
       if (!links.some((link) => link.text === label && link.href === destination)) findings.push(`index.html: ${project.name} ${label} has wrong or missing destination`);
     }

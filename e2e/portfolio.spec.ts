@@ -38,32 +38,6 @@ async function expectImageLoaded(image: Locator) {
     .toBe(true);
 }
 
-async function expectAlternatingSectionSurfaces(page: Page) {
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const professional = document.querySelector("#professional");
-        const projects = document.querySelector("#projects");
-        const about = document.querySelector("#about");
-
-        if (!professional || !projects || !about) {
-          return false;
-        }
-
-        const professionalBackground =
-          getComputedStyle(professional).backgroundColor;
-        const projectsBackground = getComputedStyle(projects).backgroundColor;
-        const aboutBackground = getComputedStyle(about).backgroundColor;
-
-        return (
-          projectsBackground === aboutBackground &&
-          projectsBackground !== professionalBackground
-        );
-      }),
-    )
-    .toBe(true);
-}
-
 async function expectAnchorBelowRail(
   page: Page,
   linkName: string,
@@ -108,51 +82,22 @@ test("connects the portfolio, case study, screenshots, and resume", async ({
     page.getByRole("link", { name: "Projects", exact: true }),
   ).toHaveAttribute("href", "#projects");
 
-  const heroCaseStudyLink = page.getByRole("link", {
-    name: "Explore experience",
-    exact: true,
-  });
-  await expect(heroCaseStudyLink).toHaveAttribute("href", "#professional");
-
-  const caseStudyLink = page.getByRole("link", {
-    name: "Read case study",
-    exact: true,
-  });
-  await expect(caseStudyLink).toHaveAttribute(
+  const caseStudyLink = page.getByRole("link", { name: "How saves work", exact: true });
+  await expect(caseStudyLink).toHaveAttribute("href", `${basePath}/work/pay-period-planner/`);
+  const lesson = page.getByRole("link", { name: /^Try the lesson/ });
+  await expect(lesson).toHaveAttribute(
     "href",
-    `${basePath}/work/pay-period-planner/`,
+    "https://everdein.github.io/dsa-dojo/studio/#lesson=arrays%2Ffind-largest",
   );
-
-  const dsaDojoLink = page.getByRole("link", {
-    name: "Open DSA Dojo (opens in a new tab)",
-    exact: true,
-  });
-  await expect(dsaDojoLink).toHaveAttribute(
-    "href",
-    "https://everdein.github.io/dsa-dojo/",
-  );
-  await expect(dsaDojoLink).toHaveAttribute("target", "_blank");
-  await expect(
-    page.getByRole("link", {
-      name: "Architecture (opens in a new tab)",
-      exact: true,
-    }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/everdein/dsa-dojo/blob/main/docs/studio-architecture.md",
-  );
-
-  await expectImageLoaded(
-    page.getByRole("img", {
-      name: "DSA Dojo dark lesson studio with its lesson catalog and Sensei Pip guide",
-    }),
-  );
-
-  const resumeLink = page.getByRole("link", {
-    name: "View resume",
-    exact: true,
-  });
-  await expect(resumeLink).toHaveAttribute("href", `${basePath}/resume/`);
+  await expect(lesson).toHaveAttribute("target", "_blank");
+  await expectImageLoaded(page.locator('.intro img'));
+  for (const file of ["pay-period-planner-overview.png", "dsa-dojo-lesson.png"]) {
+    await expectImageLoaded(page.locator(`.work img[src*="${file}"]`));
+  }
+  for (const area of [".intro", "#contact"]) {
+    const resumeLink = page.locator(area).getByRole("link", { name: "Résumé", exact: true });
+    await expect(resumeLink).toHaveAttribute("href", `${basePath}/resume/`);
+  }
 
   const goodreadsLink = page.getByRole("link", {
     name: "Goodreads (opens in a new tab)",
@@ -167,7 +112,7 @@ test("connects the portfolio, case study, screenshots, and resume", async ({
   ).toHaveCount(1);
 
   const emailLink = page.getByRole("link", {
-    name: "Email",
+    name: "Email Matthew",
     exact: true,
   });
   await expect(emailLink).toHaveAttribute("href", "mailto:everdein@gmail.com");
@@ -247,11 +192,11 @@ test("persists the selected color theme", async ({ page }) => {
     exact: true,
   });
   await expect(themeToggle).toHaveAttribute("aria-pressed", "false");
-  await expectAlternatingSectionSurfaces(page);
+  const lightHeading = await page.locator("h1").evaluate(el => getComputedStyle(el).color);
 
   await themeToggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expectAlternatingSectionSurfaces(page);
+  await expect(page.locator("h1")).not.toHaveCSS("color", lightHeading);
   await expect(
     page.getByRole("button", {
       name: "Dark theme",
@@ -269,17 +214,25 @@ test("persists the selected color theme", async ({ page }) => {
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-test("keeps primary action text readable on hover", async ({ page }) => {
+test("engineering stories are keyboard accessible and fit a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(homePath);
-
-  const caseStudyLink = page.getByRole("link", {
-    name: "Read case study",
-    exact: true,
-  });
-  await caseStudyLink.hover();
-
-  await expect(caseStudyLink).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(caseStudyLink).toHaveCSS("background-color", "rgb(0, 105, 185)");
+  const stories = page.locator(".job details");
+  await expect(stories).toHaveCount(3);
+  for (const story of await stories.all()) {
+    const summary = story.locator("summary");
+    await expect(story.locator("p")).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(story.locator("p")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    await page.keyboard.press("Space");
+    await expect(story.locator("p")).toBeHidden();
+  }
+  await page.locator("#pbk-experience summary").click();
+  await page.getByRole("link", { name: "See the recovery design" }).click();
+  await expect(page).toHaveURL(/\/work\/enterprise-data\/#operations$/);
+  await expect(page.locator("#operations h2")).toBeInViewport();
 });
 
 test("contains both routes across supported portfolio widths", async ({ page }) => {
@@ -294,8 +247,8 @@ test("contains both routes across supported portfolio widths", async ({ page }) 
 
     await page.goto(homePath);
     await expectNoHorizontalOverflow(page);
-    await expectFirstViewportHint(page, ".hero-actions");
-    await expect(page.locator(".hero-actions").getByRole("link", { name: "Enterprise data architecture case study" })).toBeInViewport();
+    await expectFirstViewportHint(page, ".intro");
+    await expect(page.locator(".intro").getByRole("link", { name: "Read the Fabric case study" })).toBeInViewport();
 
     await page.goto(caseStudyPath);
     await expectNoHorizontalOverflow(page);
@@ -303,7 +256,7 @@ test("contains both routes across supported portfolio widths", async ({ page }) 
 
     if (viewport.width <= 760) {
       await page.goto(homePath);
-      await expectAnchorBelowRail(page, "About", "#about");
+      await expectAnchorBelowRail(page, "Contact", "#contact");
 
       await page.goto(caseStudyPath);
       await expectAnchorBelowRail(page, "Evidence", "#evidence");
@@ -318,7 +271,7 @@ test("primary actions retain accessible contrast in both themes", async ({ page 
   await page.goto(homePath);
   for (const theme of ["light", "dark"]) {
     if (theme === "dark") await page.getByRole("button", { name: "Dark theme", exact: true }).click();
-    const link = page.getByRole("link", { name: "Read case study", exact: true });
+    const link = page.getByRole("link", { name: "Read the Fabric case study", exact: true });
     for (const hover of [false, true]) {
       if (hover) await link.hover();
       else await page.mouse.move(0, 0);
@@ -345,22 +298,21 @@ test("defaults to Dark Modern even with a light operating-system preference", as
   await page.goto(homePath);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(31, 31, 31)");
-  await expect(page.locator(".role")).toHaveCSS("color", "rgb(197, 134, 192)");
+  await expect(page.locator(".intro")).toContainText("Senior Software Engineer");
   await page.getByRole("button", { name: "Dark theme", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.getByRole("link", { name: "Read case study", exact: true })).toHaveCSS("background-color", "rgb(0, 120, 212)");
 });
 
-test("project actions share a hierarchy and both case studies stay contained", async ({ page }) => {
+test("project actions remain identifiable and both case studies stay contained", async ({ page }) => {
   await page.goto(homePath);
   for (const theme of ["dark", "light"]) {
     if (theme === "light") await page.getByRole("button", { name: "Dark theme", exact: true }).click();
-    for (const project of ["Pay Period Planner", "DSA Dojo"]) {
-      const actions = page.getByLabel(`${project} links`, { exact: true });
-      await expect(actions.locator("a").filter({ hasText: "Read case study" })).toHaveCSS("background-color", "rgb(0, 120, 212)");
+    for (const name of ["How saves work", "Read about playback"]) {
+      const action = page.locator(".work").getByRole("link", { name, exact: true });
+      await expect(action).toHaveText(name);
+      await expect(action).toBeVisible();
     }
-    await expect(page.getByRole("link", { name: "Open DSA Dojo (opens in a new tab)", exact: true })).toHaveCSS("background-color", "rgb(78, 201, 176)");
   }
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -381,13 +333,14 @@ test("paired headings and content columns never overlap", async ({ page }) => {
   for (const theme of ["dark", "light"]) {
     await page.goto(homePath);
     const toggle = page.getByRole("button", { name: "Dark theme", exact: true });
-    if (await toggle.isVisible()) await toggle.click();
+    if (theme === "light") await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     for (const width of [320, 390, 760, 768, 880, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       for (const route of routes) {
         await page.goto(route);
         const collisions = await page.evaluate(() => {
-          const groups = document.querySelectorAll(".projects-heading, .impact-heading, .intro-note, .hero-main, .feature-project, .case-study-section-heading, .case-study-result, .resume-job-heading, .resume-heading");
+          const groups = document.querySelectorAll(".intro, .job, .work, .case-study-section-heading, .case-study-result, .resume-job-heading, .resume-heading");
           const textRects = (element: Element) => {
             const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
             const rects: DOMRect[] = Array.from(element.matches("img") ? [element] : element.querySelectorAll("img")).map(image => image.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
@@ -418,6 +371,6 @@ test("paired headings and content columns never overlap", async ({ page }) => {
   }
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto(homePath);
-  await page.locator(".projects-heading").scrollIntoViewIfNeeded();
+  await page.locator("#projects h2").scrollIntoViewIfNeeded();
   await page.screenshot({ path: "../output/brand-rollout/portfolio-overlap-fixed.png" });
 });

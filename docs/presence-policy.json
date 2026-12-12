@@ -13,6 +13,8 @@
       "name": "Pay Period Planner",
       "slug": "pay-period-planner",
       "source": "https://github.com/everdein/pay-period-planner",
+      "caseLabel": "How saves work",
+      "sourceLabel": "Planner source",
       "evidenceImage": "images/pay-period-planner-overview.png"
     },
     {
@@ -20,7 +22,11 @@
       "slug": "dsa-dojo",
       "source": "https://github.com/everdein/dsa-dojo",
       "live": "https://everdein.github.io/dsa-dojo/",
-      "evidenceImage": "images/dsa-dojo-overview.jpg"
+      "caseLabel": "Read about playback",
+      "sourceLabel": "Dojo source",
+      "demoLabel": "Try the lesson",
+      "demo": "https://everdein.github.io/dsa-dojo/studio/#lesson=arrays%2Ffind-largest",
+      "evidenceImage": "images/dsa-dojo-lesson.png"
     }
   ]
 }
